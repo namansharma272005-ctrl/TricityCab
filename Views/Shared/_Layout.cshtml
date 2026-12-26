@@ -1,0 +1,83 @@
+@using TricityCab.Security
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TricityCab</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TricityCab.styles.css" asp-append-version="true" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+<nav class="navbar navbar-expand-lg navbar-dark"><div class="container">
+    <a class="brand" asp-controller="Home" asp-action="Index"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 22 14 6l9 16z" fill="none" stroke="#ff7a59" stroke-width="2"/><g fill="#fff"><circle cx="5" cy="22" r="3"/><circle cx="14" cy="6" r="3"/><circle cx="23" cy="22" r="3"/></g></svg>TricityCab</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto ms-lg-4">
+            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="about">About us</a></li>
+            @if (User.IsInRole(AppRoles.Customer))
+            {
+                <li class="nav-item"><a class="nav-link" asp-controller="Customer" asp-action="Index">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Booking" asp-action="MyBookings">My bookings</a></li>
+            }
+            @if (User.IsInRole(AppRoles.Owner))
+            {
+                <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Index">Owner dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Routes" asp-action="Index">Routes</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="OwnerBookings" asp-action="Index">Bookings</a></li>
+            }
+        </ul>
+        <div class="navbar-actions"><partial name="_LoginPartial" /></div>
+    </div>
+</div></nav>
+</header>
+<main id="main">@RenderBody()</main>
+<footer class="site-foot"><div class="container">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="brand mb-3">TricityCab</div>
+            <p>Book a cab by route, see the fare first and follow your booking online.</p>
+            <!-- Add your phone number and email address here -->
+        </div>
+        <div class="col-6 col-lg-3">
+            <h6>Explore</h6>
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Home" asp-action="Index" asp-fragment="about">About us</a>
+            @if (User.IsInRole(AppRoles.Customer))
+            {
+                <a asp-controller="Customer" asp-action="Index">Dashboard</a>
+                <a asp-controller="Booking" asp-action="MyBookings">My bookings</a>
+            }
+            @if (User.IsInRole(AppRoles.Owner))
+            {
+                <a asp-controller="Admin" asp-action="Index">Owner dashboard</a>
+                <a asp-controller="Routes" asp-action="Index">Manage routes</a>
+            }
+        </div>
+        <div class="col-6 col-lg-4">
+            <h6>Account</h6>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Account" asp-action="Settings">My profile</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login">Log in</a>
+                <a asp-controller="Account" asp-action="Register">Create account</a>
+            }
+            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </div>
+    <div class="legal">© @DateTime.Now.Year TricityCab. All rights reserved.</div>
+</div></footer>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

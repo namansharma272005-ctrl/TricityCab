@@ -1,0 +1,239 @@
+﻿@model IEnumerable<TricityCab.Models.Booking>
+
+@{
+    ViewData["Title"] = "Manage Bookings";
+}
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-2">Manage Bookings</h2>
+    <p class="text-muted">
+        View, search, filter and manage customer bookings.
+    </p>
+
+    <!-- Search and Filter -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <form asp-controller="OwnerBookings"
+                  asp-action="Index"
+                  method="get">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Search Booking
+                        </label>
+
+                        <input type="text"
+                               name="searchString"
+                               value="@ViewBag.SearchString"
+                               class="form-control"
+                               placeholder="Customer name, email or booking ID" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">
+                            Booking Status
+                        </label>
+
+                        <select name="statusFilter"
+                                class="form-select">
+
+                            <option value="All"
+                                    selected="@(ViewBag.StatusFilter == "All")">
+                                All Bookings
+                            </option>
+
+                            <option value="Pending"
+                                    selected="@(ViewBag.StatusFilter == "Pending")">
+                                Pending
+                            </option>
+
+                            <option value="Confirmed"
+                                    selected="@(ViewBag.StatusFilter == "Confirmed")">
+                                Confirmed
+                            </option>
+
+                            <option value="Cancelled"
+                                    selected="@(ViewBag.StatusFilter == "Cancelled")">
+                                Cancelled
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 d-flex align-items-end gap-2">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Search
+                        </button>
+
+                        <a asp-controller="OwnerBookings"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Reset
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Route</th>
+                            <th>Travel Date</th>
+                            <th>Travel Time</th>
+                            <th>Total Fare</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Any())
+                        {
+                            @foreach (var booking in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        #@booking.Id
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            @booking.Customer?.FullName
+                                        </strong>
+                                        <br />
+                                        <small class="text-muted">
+                                            @booking.Customer?.Email
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        @booking.Route?.Origin
+                                        <br />
+                                        <i class="text-muted">to</i>
+                                        <br />
+                                        @booking.Route?.Destination
+                                    </td>
+
+                                    <td>
+                                        @booking.TravelDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        @booking.TravelTime
+                                    </td>
+
+                                    <td>
+                                        ₹@booking.TotalFare.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        @if (booking.Status == "Pending")
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+                                        }
+                                        else if (booking.Status == "Confirmed")
+                                        {
+                                            <span class="badge bg-success">
+                                                Confirmed
+                                            </span>
+                                        }
+                                        else if (booking.Status == "Cancelled")
+                                        {
+                                            <span class="badge bg-danger">
+                                                Cancelled
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (booking.Status == "Pending")
+                                        {
+                                            <div class="d-flex gap-2">
+
+                                                <form asp-action="Confirm"
+                                                      method="post">
+                                                    @Html.AntiForgeryToken()
+
+                                                    <input type="hidden"
+                                                           name="id"
+                                                           value="@booking.Id" />
+
+                                                    <button type="submit"
+                                                            class="btn btn-success btn-sm">
+                                                        Confirm
+                                                    </button>
+                                                </form>
+
+                                                <form asp-action="Cancel"
+                                                      method="post">
+                                                    @Html.AntiForgeryToken()
+
+                                                    <input type="hidden"
+                                                           name="id"
+                                                           value="@booking.Id" />
+
+                                                    <button type="submit"
+                                                            class="btn btn-danger btn-sm">
+                                                        Cancel
+                                                    </button>
+                                                </form>
+
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                No actions
+                                            </span>
+                                        }
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8"
+                                    class="text-center py-4">
+                                    No bookings found.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,31 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    var user = await UserManager.GetUserAsync(User);
+    var name = string.IsNullOrWhiteSpace(user?.FullName)
+        ? (user?.Email?.Split('@')[0] ?? "My account")
+        : user.FullName.Trim();
+
+    <div class="dropdown">
+        <button type="button" class="user-menu dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="avatar">@name[..1].ToUpper()</span> @name
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li><a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="Settings">My profile</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+                <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post" class="m-0">
+                    <button type="submit" class="dropdown-item text-danger">Log out</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+}
+else
+{
+    <a class="btn-cab-outline" asp-area="" asp-controller="Account" asp-action="Login">Log in</a>
+    <a class="btn-cab" asp-area="" asp-controller="Account" asp-action="Register">Get started</a>
+}

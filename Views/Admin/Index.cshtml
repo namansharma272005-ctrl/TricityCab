@@ -1,0 +1,372 @@
+﻿@{
+    ViewData["Title"] = "Owner Dashboard";
+}
+
+<div class="container-fluid mt-4 mb-5">
+
+    <!-- Dashboard Heading -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <h2 class="fw-bold">Owner Dashboard</h2>
+            <p class="text-muted mb-0">
+                Welcome to TricityCab Administration Panel
+            </p>
+        </div>
+
+        <span class="badge bg-primary p-2">
+            Owner Panel
+        </span>
+    </div>
+
+
+    <!-- Booking Statistics -->
+    <h4 class="fw-bold mb-3">Booking Statistics</h4>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Bookings</h6>
+                    <h2 class="fw-bold text-primary">
+                        @ViewBag.TotalBookings
+                    </h2>
+                    <p class="text-muted mb-0">All customer bookings</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Pending Bookings</h6>
+                    <h2 class="fw-bold text-warning">
+                        @ViewBag.PendingBookings
+                    </h2>
+                    <p class="text-muted mb-0">Awaiting confirmation</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Confirmed Bookings</h6>
+                    <h2 class="fw-bold text-success">
+                        @ViewBag.ConfirmedBookings
+                    </h2>
+                    <p class="text-muted mb-0">Successfully confirmed</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Active Routes</h6>
+                    <h2 class="fw-bold text-info">
+                        @ViewBag.TotalRoutes
+                    </h2>
+                    <p class="text-muted mb-0">Available cab routes</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Revenue Statistics -->
+    <h4 class="fw-bold mb-3">Revenue Overview</h4>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Revenue</h6>
+                    <h2 class="fw-bold text-success">
+                        ₹@(((decimal)ViewBag.TotalRevenue).ToString("N2"))
+                    </h2>
+                    <p class="text-muted mb-0">
+                        From all confirmed bookings
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">This Month's Revenue</h6>
+                    <h2 class="fw-bold text-primary">
+                        ₹@(((decimal)ViewBag.MonthlyRevenue).ToString("N2"))
+                    </h2>
+                    <p class="text-muted mb-0">
+                        Confirmed bookings this month
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Confirmed Trips</h6>
+                    <h2 class="fw-bold text-info">
+                        @ViewBag.TotalConfirmedTrips
+                    </h2>
+                    <p class="text-muted mb-0">
+                        Successfully confirmed trips
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Quick Actions -->
+    <h4 class="fw-bold mb-3">Quick Actions</h4>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+            <a asp-controller="Routes"
+               asp-action="Index"
+               class="btn btn-primary btn-lg w-100">
+                Manage Routes
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <a asp-controller="OwnerBookings"
+               asp-action="Index"
+               class="btn btn-dark btn-lg w-100">
+                Manage Bookings
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- Monthly Revenue Chart -->
+    <div class="card shadow-sm border-0 rounded-4 mt-4 mb-4">
+
+        <div class="card-header bg-white border-0 pt-4 px-4">
+            <h4 class="fw-bold mb-1">
+                Monthly Revenue Overview
+            </h4>
+
+            <p class="text-muted mb-0">
+                Confirmed booking revenue for the last 6 months
+            </p>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div style="height:350px; position:relative;">
+                <canvas id="revenueChart"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Revenue Report -->
+    <div class="card shadow-sm border-0 rounded-4 mt-4">
+
+        <div class="card-header bg-white border-0 pt-4 px-4">
+            <h4 class="fw-bold mb-1">
+                Revenue Report
+            </h4>
+
+            <p class="text-muted mb-0">
+                Details of all confirmed bookings
+            </p>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Route</th>
+                            <th>Booking Date</th>
+                            <th>Travel Date</th>
+                            <th>Fare</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (ViewBag.RevenueBookings != null &&
+                                                ((IEnumerable<TricityCab.Models.Booking>)ViewBag.RevenueBookings).Any())
+                        {
+                            foreach (var booking in
+                            (IEnumerable<TricityCab.Models.Booking>)ViewBag.RevenueBookings)
+                            {
+                                <tr>
+                                    <td>
+                                        #@booking.Id
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            @(booking.Customer?.FullName ?? "N/A")
+                                        </strong>
+                                        <br />
+                                        <small class="text-muted">
+                                            @(booking.Customer?.Email ?? "")
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        @(booking.Route?.Origin ?? "N/A")
+                                        →
+                                        @(booking.Route?.Destination ?? "N/A")
+                                    </td>
+
+                                    <td>
+                                        @booking.BookingDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        @booking.TravelDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td class="fw-bold text-success">
+                                        ₹@booking.TotalFare.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-success">
+                                            @booking.Status
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7"
+                                    class="text-center text-muted py-4">
+                                    No confirmed bookings available yet.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Revenue Chart Script -->
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const chartLabels = @Html.Raw(
+                                                System.Text.Json.JsonSerializer.Serialize(ViewBag.ChartLabels)
+                                );
+
+        const chartValues = @Html.Raw(
+                                                System.Text.Json.JsonSerializer.Serialize(ViewBag.ChartValues)
+                                );
+
+        const canvas = document.getElementById("revenueChart");
+
+        if (canvas) {
+
+            new Chart(canvas, {
+
+                type: "bar",
+
+                data: {
+                    labels: chartLabels,
+
+                    datasets: [{
+                        label: "Revenue (₹)",
+                        data: chartValues,
+
+                        backgroundColor: "rgba(54, 162, 235, 0.65)",
+                        borderColor: "rgb(54, 162, 235)",
+                        borderWidth: 1,
+                        borderRadius: 8,
+                        maxBarThickness: 65
+                    }]
+                },
+
+                options: {
+
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: "top"
+                        },
+
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    return "Revenue: ₹" +
+                                        Number(context.raw).toLocaleString("en-IN");
+                                }
+                            }
+                        }
+                    },
+
+                    scales: {
+
+                        y: {
+                            beginAtZero: true,
+
+                            title: {
+                                display: true,
+                                text: "Revenue (₹)"
+                            },
+
+                            ticks: {
+                                callback: function (value) {
+                                    return "₹" +
+                                        Number(value).toLocaleString("en-IN");
+                                }
+                            }
+                        },
+
+                        x: {
+                            title: {
+                                display: true,
+                                text: "Month"
+                            }
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+    });
+
+</script>

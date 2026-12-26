@@ -1,0 +1,115 @@
+﻿
+@model TricityCab.Models.Booking
+
+@{
+    ViewData["Title"] = "Booking Details";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Booking Details</h2>
+            <p class="text-muted">Complete information about your cab booking.</p>
+        </div>
+
+        <a asp-action="MyBookings"
+           class="btn btn-outline-secondary">
+            Back to My Bookings
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-primary text-white p-3">
+            <h5 class="mb-0">Booking #@Model.Id</h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Pickup Location</h6>
+                    <h5>@Model.Route?.Origin</h5>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Destination</h6>
+                    <h5>@Model.Route?.Destination</h5>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Travel Date</h6>
+                    <h5>@Model.TravelDate.ToString("dd MMMM yyyy")</h5>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Travel Time</h6>
+                    <h5>@Model.TravelTime.ToString(@"hh\:mm")</h5>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Total Fare</h6>
+                    <h4 class="text-success fw-bold">
+                        ₹@Model.TotalFare.ToString("N2")
+                    </h4>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Booking Date</h6>
+                    <h5>@Model.BookingDate.ToString("dd MMM yyyy, hh:mm tt")</h5>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Booking Status</h6>
+
+                    @if (Model.Status == "Pending")
+                    {
+                        <span class="badge bg-warning text-dark fs-6">
+                            Pending
+                        </span>
+                    }
+                    else if (Model.Status == "Confirmed")
+                    {
+                        <span class="badge bg-success fs-6">
+                            Confirmed
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger fs-6">
+                            Cancelled
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+            @if (Model.Status == "Pending")
+            {
+                <hr />
+
+                <form asp-action="Cancel"
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.Id" />
+
+                    <button type="submit"
+                            class="btn btn-danger">
+                        Cancel Booking
+                    </button>
+
+                </form>
+            }
+
+        </div>
+    </div>
+
+</div>

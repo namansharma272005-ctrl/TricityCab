@@ -1,0 +1,418 @@
+@model TricityCab.Models.Booking
+
+@{
+    ViewData["Title"] = "Book Your Cab";
+    var route = ViewBag.Route as TricityCab.Models.Route;
+}
+
+<style>
+    .booking-page {
+        padding: 20px 0 45px;
+    }
+
+    .booking-header {
+        background: linear-gradient(120deg, #0a3d44, #14636b);
+        color: white;
+        padding: 32px;
+        border-radius: 18px;
+        margin-bottom: 30px;
+    }
+
+        .booking-header h2 {
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .booking-header p {
+            color: #c4dad7;
+            margin-bottom: 0;
+        }
+
+    .booking-card {
+        background: white;
+        border: 1px solid #dbe8e6;
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 8px 28px rgba(25,42,70,.06);
+        height: 100%;
+    }
+
+    .booking-card-title {
+        font-size: 21px;
+        font-weight: 800;
+        color: #0a3d44;
+        margin-bottom: 8px;
+    }
+
+    .booking-subtitle {
+        color: #5a7371;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .booking-form .form-label {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1f3c40;
+        margin-bottom: 9px;
+    }
+
+    .booking-form .form-control {
+        min-height: 50px;
+        border: 1px solid #d3e0de;
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: #f6faf9;
+    }
+
+        .booking-form .form-control:focus {
+            border-color: #ff7a59;
+            box-shadow: 0 0 0 3px rgba(255, 122, 89,.16);
+        }
+
+    .route-summary {
+        background: #f4f9f8;
+        border-radius: 14px;
+        padding: 22px;
+    }
+
+    .route-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        margin-bottom: 15px;
+    }
+
+    .route-point-icon {
+        width: 35px;
+        height: 35px;
+        background: #ffe3da;
+        color: #0a3d44;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .route-point small {
+        display: block;
+        color: #5a7371;
+        font-size: 12px;
+        margin-bottom: 4px;
+    }
+
+    .route-point strong {
+        color: #0a3d44;
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .route-connector {
+        border-left: 2px dashed #bcd3d0;
+        height: 25px;
+        margin-left: 16px;
+        margin-top: -10px;
+        margin-bottom: -5px;
+    }
+
+    .fare-box {
+        background: #0a3d44;
+        color: white;
+        border-radius: 14px;
+        padding: 23px;
+        margin-top: 22px;
+    }
+
+        .fare-box small {
+            color: #c4dad7;
+        }
+
+    .fare-amount {
+        color: #ff7a59;
+        font-size: 30px;
+        font-weight: 800;
+        margin-top: 6px;
+    }
+
+    .booking-note {
+        background: #fff3ef;
+        border: 1px solid #ffd0c1;
+        border-radius: 10px;
+        padding: 14px;
+        color: #765b17;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-top: 18px;
+    }
+
+    .btn-confirm {
+        background: #ff7a59;
+        color: #0a3d44;
+        border: none;
+        border-radius: 10px;
+        padding: 13px 24px;
+        font-weight: 800;
+        transition: .2s;
+    }
+
+        .btn-confirm:hover {
+            background: #f0623f;
+            color: #0a3d44;
+            transform: translateY(-2px);
+        }
+
+    .btn-cancel {
+        border-radius: 10px;
+        padding: 12px 22px;
+        font-weight: 600;
+    }
+
+    @@media (max-width: 576px) {
+        .booking-header {
+            padding: 25px 20px;
+        }
+
+        .booking-card {
+            padding: 22px;
+        }
+    }
+</style>
+
+
+<div class="container booking-page">
+
+    <!-- HEADER -->
+
+    <div class="booking-header">
+
+        <span class="badge bg-warning text-dark mb-3">
+            TRICITYCAB RESERVATION
+        </span>
+
+        <h2>Book Your Journey 🚕</h2>
+
+        <p>
+            Complete your travel details and reserve your cab
+            in just a few simple steps.
+        </p>
+
+    </div>
+
+
+    @if (route == null)
+    {
+        <div class="alert alert-danger">
+            Selected route information could not be found.
+            Please return to the customer dashboard and select a route again.
+
+            <a asp-controller="Customer"
+               asp-action="Index"
+               class="alert-link">
+                Go to Dashboard
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            <!-- BOOKING FORM -->
+
+            <div class="col-lg-7">
+
+                <div class="booking-card">
+
+                    <h4 class="booking-card-title">
+                        Travel Information
+                    </h4>
+
+                    <p class="booking-subtitle">
+                        Enter your preferred date and pickup time.
+                    </p>
+
+
+                    <form asp-action="Create"
+                          method="post"
+                          class="booking-form">
+
+                        <input type="hidden" asp-for="RouteId" />
+
+
+                        <div class="mb-4">
+
+                            <label asp-for="TravelDate"
+                                   class="form-label">
+                                📅 Travel Date
+                            </label>
+
+                            <input asp-for="TravelDate"
+                                   type="date"
+                                   class="form-control"
+                                   min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
+
+                            <span asp-validation-for="TravelDate"
+                                  class="text-danger small"></span>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label asp-for="TravelTime"
+                                   class="form-label">
+                                🕒 Pickup Time
+                            </label>
+
+                            <input asp-for="TravelTime"
+                                   type="time"
+                                   class="form-control" />
+
+                            <span asp-validation-for="TravelTime"
+                                  class="text-danger small"></span>
+
+                        </div>
+
+
+                        <div class="booking-note">
+                            <strong>Important:</strong>
+                            Your booking will be submitted with Pending
+                            status. The owner must confirm it before
+                            your trip is confirmed.
+                        </div>
+
+
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+
+                            <button type="submit"
+                                    class="btn-confirm">
+                                Confirm Booking →
+                            </button>
+
+                            <a asp-controller="Customer"
+                               asp-action="Index"
+                               class="btn btn-outline-secondary btn-cancel">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROUTE SUMMARY -->
+
+            <div class="col-lg-5">
+
+                <div class="booking-card">
+
+                    <h4 class="booking-card-title">
+                        Your Route
+                    </h4>
+
+                    <p class="booking-subtitle">
+                        Review your selected journey.
+                    </p>
+
+
+                    <div class="route-summary">
+
+                        <div class="route-point">
+
+                            <div class="route-point-icon">
+                                📍
+                            </div>
+
+                            <div>
+                                <small>PICKUP LOCATION</small>
+                                <strong>@route.Origin</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="route-connector"></div>
+
+
+                        <div class="route-point mb-0">
+
+                            <div class="route-point-icon">
+                                🎯
+                            </div>
+
+                            <div>
+                                <small>DESTINATION</small>
+                                <strong>@route.Destination</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="fare-box">
+
+                        <small>YOUR ONE-WAY FARE</small>
+
+                        <div class="fare-amount">
+                            ₹@route.OneWayFare.ToString("N2")
+                        </div>
+
+                        <small>
+                            Total booking fare
+                        </small>
+
+                    </div>
+
+
+                    <div class="mt-4">
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">
+                                Route
+                            </span>
+
+                            <strong class="text-dark">
+                                One Way
+                            </strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">
+                                Booking Status
+                            </span>
+
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <strong>Total Fare</strong>
+
+                            <strong class="text-success fs-5">
+                                ₹@route.OneWayFare.ToString("N2")
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

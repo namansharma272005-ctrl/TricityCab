@@ -1,0 +1,131 @@
+@using TricityCab.Security
+@{
+    ViewData["Title"] = "Home";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var customer = User.IsInRole(AppRoles.Customer);
+    var owner = User.IsInRole(AppRoles.Owner);
+    // Hero photos: one line per image. Add, remove or swap lines to change the slideshow.
+    var slides = new[]
+    {
+        (url: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1100&q=80", cap: "Comfortable seats and a clear road ahead"),
+        (url: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1100&q=80", cap: "Every route lists its fare before you book")
+    };
+}
+<section class="hero"><div class="container hero-grid">
+    <div>
+        <h1>Pick a route, see the fare, book your cab.</h1>
+        <p>TricityCab lists every available route with its fare up front. Book in a few minutes, then follow your booking from your own dashboard.</p>
+        <div class="d-flex flex-wrap gap-3">
+            @if (customer)
+            {
+                <a class="btn-cab" asp-controller="Customer" asp-action="Index">Book your ride</a>
+                <a class="btn-cab-outline" asp-controller="Booking" asp-action="MyBookings">My bookings</a>
+            }
+            else if (owner)
+            {
+                <a class="btn-cab" asp-controller="Admin" asp-action="Index">Owner dashboard</a>
+                <a class="btn-cab-outline" asp-controller="Routes" asp-action="Index">Manage routes</a>
+            }
+            else if (!signedIn)
+            {
+                <a class="btn-cab" asp-controller="Account" asp-action="Register">Create an account</a>
+                <a class="btn-cab-outline" asp-controller="Account" asp-action="Login">Log in</a>
+            }
+            else
+            {
+                <a class="btn-cab-outline" href="#about">About us</a>
+            }
+        </div>
+    </div>
+    <div class="frame">
+        @for (var i = 0; i < slides.Length; i++)
+        {
+            <div class="slide@(i == 0 ? " on" : "")" data-cap="@slides[i].cap" style="background-image:url('@slides[i].url')"></div>
+        }
+        <div class="cap">@slides[0].cap</div>
+        <div class="dots">
+            @for (var i = 0; i < slides.Length; i++)
+            {
+                <button type="button" class="@(i == 0 ? "on" : "")" aria-label="Show image @(i + 1)"></button>
+            }
+        </div>
+    </div>
+</div></section>
+
+<div class="container"><div class="facts">
+    <div><b>Fares up front</b>Every route shows its fare before you book.</div>
+    <div><b>Book online</b>Choose your route, date and time from any device.</div>
+    <div><b>Track bookings</b>See the status of each booking on your dashboard.</div>
+    <div><b>Your account</b>Update your name and phone number whenever you need.</div>
+</div></div>
+
+<section class="block"><div class="container">
+    <h2>Everything for your ride in one place</h2>
+    <p class="lead">Customers book and follow their rides. The owner team runs the routes and bookings. Each has a dashboard built for the job.</p>
+    <div class="svc">
+        <div><h3>Route booking</h3><p>Browse the available routes, pick one and send a booking request with your travel date and time.</p></div>
+        <div><h3>Clear fares</h3><p>The fare is listed on each route, so you know the cost before you confirm.</p></div>
+        <div><h3>Booking status</h3><p>Open My bookings to see every request and where it stands.</p></div>
+        <div><h3>Customer dashboard</h3><p>Routes, fares and your bookings are on one page as soon as you log in.</p></div>
+        <div><h3>Owner dashboard</h3><p>Owners see key totals and recent activity at a glance.</p></div>
+        <div><h3>Route management</h3><p>Owners add, edit and remove routes and set their fares.</p></div>
+    </div>
+</div></section>
+
+<section class="block alt"><div class="container">
+    <h2>How it works</h2>
+    <ol class="trail">
+        <li><h3>Create your account</h3><p>Register with your name and email, or log in if you already have an account.</p></li>
+        <li><h3>Choose a route</h3><p>Browse the available routes and check each fare.</p></li>
+        <li><h3>Book your ride</h3><p>Pick your travel date and time, then submit the booking.</p></li>
+        <li><h3>Follow your booking</h3><p>Watch its status on My bookings until the ride is done.</p></li>
+    </ol>
+</div></section>
+
+<section class="block" id="about"><div class="container about-grid">
+    <div>
+        <h2>About TricityCab</h2>
+        <p>TricityCab is an online cab booking service built around routes. Each route has its fare listed, so you know the cost before you book.</p>
+        <p>We built it to make booking a cab straightforward: choose a route, pick a time and follow your booking from start to finish. Behind it, the owner team keeps routes, fares and bookings up to date.</p>
+    </div>
+    <dl class="panel">
+        <dt>For customers</dt><dd>Browse routes, compare fares, book a date and time, and follow the status of every booking.</dd>
+        <dt>For the owner team</dt><dd>Add and edit routes, set fares, and review and update bookings in one place.</dd>
+        <dt>Your account</dt><dd>Change your name and phone number any time from the menu at the top of the page.</dd>
+    </dl>
+</div></section>
+
+<section class="block alt"><div class="container" style="max-width:820px">
+    <h2>Common questions</h2>
+    <details class="faq"><summary>Do I need an account to book?</summary><p>Yes. Create a customer account, then book from your dashboard.</p></details>
+    <details class="faq"><summary>Where can I see the fare?</summary><p>On each route, before you book.</p></details>
+    <details class="faq"><summary>How do I check my booking status?</summary><p>Log in and open My bookings.</p></details>
+    <details class="faq"><summary>Can I change my name or phone number?</summary><p>Yes. Open the menu with your name at the top and choose My profile.</p></details>
+    <details class="faq"><summary>Who manages the routes?</summary><p>The owner team adds and updates routes and fares from the owner dashboard.</p></details>
+</div></section>
+
+<section class="cta-band"><div class="container">
+    <div><h2>Ready for your next ride?</h2><p>Choose a route, check the fare and book in a few minutes.</p></div>
+    @if (customer)
+    {
+        <a class="btn-cab" asp-controller="Customer" asp-action="Index">Book your cab</a>
+    }
+    else if (owner)
+    {
+        <a class="btn-cab" asp-controller="Admin" asp-action="Index">Open owner dashboard</a>
+    }
+    else if (!signedIn)
+    {
+        <a class="btn-cab" asp-controller="Account" asp-action="Register">Create your account</a>
+    }
+</div></section>
+
+@section Scripts {
+<script>
+(()=>{const s=[...document.querySelectorAll('.slide')],d=[...document.querySelectorAll('.dots button')],c=document.querySelector('.cap'),f=document.querySelector('.frame');let i=0,t;
+const go=n=>{i=(n+s.length)%s.length;s.forEach((x,k)=>x.classList.toggle('on',k==i));d.forEach((x,k)=>x.classList.toggle('on',k==i));c.textContent=s[i].dataset.cap};
+const run=()=>{if(s.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(()=>go(i+1),5500)};
+d.forEach((b,k)=>b.onclick=()=>{clearInterval(t);go(k);run()});
+f.onmouseenter=()=>clearInterval(t);f.onmouseleave=()=>{clearInterval(t);run()};run()})();
+</script>
+}

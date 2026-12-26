@@ -1,0 +1,39 @@
+@model TricityCab.ViewModels.RegisterViewModel
+@{ ViewData["Title"] = "Create account"; }
+<div class="container"><div class="auth">
+    <aside class="auth-side">
+        <h1>Join TricityCab</h1>
+        <p>One account to book rides and follow every booking.</p>
+        <ul><li>Browse routes and fares</li><li>Book a date and time</li><li>Follow your booking status</li></ul>
+    </aside>
+    <div class="auth-form">
+        <h2>Create your account</h2>
+        <form asp-controller="Account" asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label"></label>
+                <input asp-for="FullName" class="form-control" autocomplete="name" />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                <div class="form-text">At least 8 characters, with an uppercase letter, a lowercase letter and a number.</div>
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword" class="form-label"></label>
+                <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn-cab">Create account</button>
+            <p class="text-center mt-4 mb-0">Already registered? <a asp-controller="Account" asp-action="Login">Log in</a></p>
+        </form>
+    </div>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

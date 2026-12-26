@@ -1,0 +1,687 @@
+@model IEnumerable<TricityCab.Models.Route>
+
+@{
+    ViewData["Title"] = "Customer Dashboard";
+}
+
+<style>
+    .customer-dashboard {
+        padding-bottom: 35px;
+    }
+
+    .dashboard-hero {
+        background: linear-gradient(120deg, #0a3d44, #14636b);
+        border-radius: 22px;
+        padding: 38px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 35px;
+    }
+
+        .dashboard-hero::after {
+            content: "🚕";
+            position: absolute;
+            right: 45px;
+            top: 20px;
+            font-size: 125px;
+            opacity: .12;
+        }
+
+    .dashboard-hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .dashboard-hero h2 {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .dashboard-hero p {
+        color: #c4dad7;
+        max-width: 550px;
+        line-height: 1.7;
+    }
+
+    .dashboard-hero-btn {
+        display: inline-block;
+        background: #ff7a59;
+        color: #0a3d44;
+        text-decoration: none;
+        font-weight: 800;
+        padding: 12px 22px;
+        border-radius: 9px;
+        margin-top: 10px;
+        transition: .2s;
+    }
+
+        .dashboard-hero-btn:hover {
+            background: #f0623f;
+            color: #0a3d44;
+            transform: translateY(-2px);
+        }
+
+    .dashboard-section-title {
+        color: #0a3d44;
+        font-weight: 800;
+        font-size: 23px;
+        margin-bottom: 6px;
+    }
+
+    .dashboard-section-description {
+        color: #5a7371;
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #dbe8e6;
+        border-radius: 16px;
+        padding: 23px;
+        height: 100%;
+        box-shadow: 0 7px 22px rgba(25,42,70,.045);
+        transition: .2s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(25,42,70,.09);
+        }
+
+    .stat-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 21px;
+        margin-bottom: 15px;
+    }
+
+    .stat-number {
+        font-size: 29px;
+        font-weight: 800;
+        color: #0a3d44;
+        margin-bottom: 3px;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: #7b899b;
+        font-weight: 600;
+    }
+
+    .search-card {
+        background: white;
+        border: 1px solid #dbe8e6;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(25,42,70,.05);
+        padding: 26px;
+    }
+
+        .search-card .form-label {
+            color: #1f3c40;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .search-card .form-control {
+            border: 1px solid #d3e0de;
+            border-radius: 10px;
+            padding: 12px 14px;
+            min-height: 48px;
+            background: #f6faf9;
+        }
+
+            .search-card .form-control:focus {
+                border-color: #ff7a59;
+                box-shadow: 0 0 0 3px rgba(255, 122, 89,.16);
+            }
+
+    .btn-search {
+        background: #0a3d44;
+        color: white;
+        border-radius: 10px;
+        padding: 12px 22px;
+        font-weight: 700;
+        min-height: 48px;
+    }
+
+        .btn-search:hover {
+            background: #14636b;
+            color: white;
+        }
+
+    .route-card {
+        background: white;
+        border: 1px solid #dbe8e6;
+        border-radius: 18px;
+        overflow: hidden;
+        height: 100%;
+        box-shadow: 0 7px 22px rgba(25,42,70,.045);
+        transition: .25s;
+    }
+
+        .route-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 32px rgba(25,42,70,.11);
+        }
+
+    .route-card-top {
+        padding: 22px 22px 12px;
+    }
+
+    .available-badge {
+        display: inline-block;
+        background: #e6f7ee;
+        color: #168451;
+        font-size: 12px;
+        font-weight: 800;
+        border-radius: 30px;
+        padding: 7px 12px;
+    }
+
+    .route-location {
+        color: #0a3d44;
+        font-weight: 800;
+        font-size: 19px;
+        overflow-wrap: anywhere;
+    }
+
+    .route-arrow {
+        color: #d3a100;
+        font-size: 20px;
+        padding: 7px 0;
+    }
+
+    .route-card-divider {
+        border-top: 1px dashed #dce2eb;
+        margin: 14px 22px;
+    }
+
+    .route-card-bottom {
+        padding: 5px 22px 22px;
+    }
+
+    .fare-label {
+        color: #5a7371;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .route-fare {
+        font-size: 27px;
+        color: #168451;
+        font-weight: 800;
+        margin-top: 3px;
+    }
+
+    .btn-book {
+        display: block;
+        width: 100%;
+        background: #ff7a59;
+        color: #0a3d44;
+        font-weight: 800;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 9px;
+        padding: 12px;
+        margin-top: 15px;
+        transition: .2s;
+    }
+
+        .btn-book:hover {
+            background: #f0623f;
+            color: #0a3d44;
+        }
+
+    .empty-state {
+        background: white;
+        border: 1px dashed #bcd3d0;
+        border-radius: 16px;
+        text-align: center;
+        padding: 45px 20px;
+    }
+
+    .empty-state-icon {
+        font-size: 45px;
+        margin-bottom: 12px;
+    }
+
+    .bookings-card {
+        background: white;
+        border: 1px solid #dbe8e6;
+        border-radius: 18px;
+        padding: 26px;
+        box-shadow: 0 7px 22px rgba(25,42,70,.045);
+    }
+
+    .btn-bookings {
+        background: #0a3d44;
+        color: white;
+        border-radius: 9px;
+        padding: 12px 20px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        transition: .2s;
+    }
+
+        .btn-bookings:hover {
+            background: #14636b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    @@media (max-width: 576px) {
+        .dashboard-hero {
+            padding: 27px 22px;
+        }
+
+            .dashboard-hero h2 {
+                font-size: 26px;
+            }
+
+            .dashboard-hero::after {
+                right: 5px;
+                top: 5px;
+                font-size: 75px;
+            }
+
+        .stat-card {
+            padding: 17px;
+        }
+
+        .search-card,
+        .bookings-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+
+<div class="container customer-dashboard">
+
+    <!-- WELCOME BANNER -->
+
+    <section class="dashboard-hero">
+
+        <div class="dashboard-hero-content">
+
+            <span class="badge bg-warning text-dark mb-3">
+                CUSTOMER DASHBOARD
+            </span>
+
+            <h2>Welcome to TricityCab! 👋</h2>
+
+            <p>
+                Your next journey is just a few clicks away.
+                Explore available routes, compare fares and
+                book your cab with ease.
+            </p>
+
+            <a href="#find-cab" class="dashboard-hero-btn">
+                Find Your Ride →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING STATISTICS -->
+
+    <div class="mb-4">
+
+        <h4 class="dashboard-section-title">
+            My Booking Overview
+        </h4>
+
+        <p class="dashboard-section-description">
+            A quick look at your booking activity.
+        </p>
+
+    </div>
+
+
+    <div class="row g-3 mb-5">
+
+        <div class="col-6 col-lg-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon"
+                     style="background:#e1f0ee;color:#3766d5;">
+                    📋
+                </div>
+
+                <div class="stat-number">
+                    @ViewBag.TotalBookings
+                </div>
+
+                <div class="stat-label">
+                    Total Bookings
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-6 col-lg-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon"
+                     style="background:#ffece6;color:#d69b00;">
+                    ⏳
+                </div>
+
+                <div class="stat-number">
+                    @ViewBag.PendingBookings
+                </div>
+
+                <div class="stat-label">
+                    Pending
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-6 col-lg-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon"
+                     style="background:#e3f7ed;color:#168451;">
+                    ✓
+                </div>
+
+                <div class="stat-number">
+                    @ViewBag.ConfirmedBookings
+                </div>
+
+                <div class="stat-label">
+                    Confirmed
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-6 col-lg-3">
+
+            <div class="stat-card">
+
+                <div class="stat-icon"
+                     style="background:#ffebeb;color:#d83b3b;">
+                    ✕
+                </div>
+
+                <div class="stat-number">
+                    @ViewBag.CancelledBookings
+                </div>
+
+                <div class="stat-label">
+                    Cancelled
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH ROUTES -->
+
+    <section id="find-cab" class="mb-5">
+
+        <div class="mb-4">
+
+            <h4 class="dashboard-section-title">
+                Find Your Perfect Ride
+            </h4>
+
+            <p class="dashboard-section-description">
+                Enter your pickup and destination to find available routes.
+            </p>
+
+        </div>
+
+
+        <div class="search-card">
+
+            <form asp-controller="Customer"
+                  asp-action="Index"
+                  method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-lg-5 col-md-5">
+
+                        <label class="form-label">
+                            📍 Pickup Location
+                        </label>
+
+                        <input type="text"
+                               name="origin"
+                               value="@ViewBag.Origin"
+                               class="form-control"
+                               placeholder="Where are you travelling from?" />
+
+                    </div>
+
+
+                    <div class="col-lg-5 col-md-5">
+
+                        <label class="form-label">
+                            🎯 Destination
+                        </label>
+
+                        <input type="text"
+                               name="destination"
+                               value="@ViewBag.Destination"
+                               class="form-control"
+                               placeholder="Where do you want to go?" />
+
+                    </div>
+
+
+                    <div class="col-lg-2 col-md-2 d-grid gap-2">
+
+                        <button type="submit" class="btn btn-search">
+                            Search →
+                        </button>
+
+                        <a asp-controller="Customer"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Reset
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- AVAILABLE ROUTES -->
+
+    <section class="mb-5">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+            <div>
+                <h4 class="dashboard-section-title mb-1">
+                    Available Routes
+                </h4>
+
+                <p class="dashboard-section-description mb-0">
+                    Choose your preferred route and book your cab.
+                </p>
+            </div>
+
+            <span class="badge bg-light text-dark border p-2">
+                @Model.Count() Routes Found
+            </span>
+
+        </div>
+
+
+        @if (Model.Any())
+        {
+            <div class="row g-4">
+
+                @foreach (var route in Model)
+                {
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="route-card">
+
+                            <div class="route-card-top">
+
+                                <span class="available-badge">
+                                    ● Available
+                                </span>
+
+                                <div class="mt-4">
+
+                                    <div class="route-location">
+                                        📍 @route.Origin
+                                    </div>
+
+                                    <div class="route-arrow">
+                                        │
+                                        <br />
+                                        ↓
+                                    </div>
+
+                                    <div class="route-location">
+                                        🎯 @route.Destination
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="route-card-divider"></div>
+
+
+                            <div class="route-card-bottom">
+
+                                <div class="fare-label">
+                                    ONE-WAY FARE
+                                </div>
+
+                                <div class="route-fare">
+                                    ₹@route.OneWayFare.ToString("N2")
+                                </div>
+
+                                <a asp-controller="Booking"
+                                   asp-action="Create"
+                                   asp-route-routeId="@route.Id"
+                                   class="btn-book">
+                                    Book This Cab →
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+
+                <div class="empty-state-icon">
+                    🚕
+                </div>
+
+                <h5 class="fw-bold">
+                    No Routes Found
+                </h5>
+
+                <p class="text-muted mb-3">
+                    We couldn't find a route matching your search.
+                    Try another pickup location or destination.
+                </p>
+
+                <a asp-controller="Customer"
+                   asp-action="Index"
+                   class="btn btn-dark rounded-3 px-4">
+                    View All Routes
+                </a>
+
+            </div>
+        }
+
+    </section>
+
+
+    <!-- MY BOOKINGS -->
+
+    <section class="bookings-card mb-4">
+
+        <div class="row align-items-center g-3">
+
+            <div class="col-md-8">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="stat-icon mb-0"
+                         style="background:#ffece6;">
+                        📑
+                    </div>
+
+                    <div>
+
+                        <h4 class="dashboard-section-title mb-1">
+                            My Bookings
+                        </h4>
+
+                        <p class="text-muted mb-0">
+                            View your booking history, travel details
+                            and current booking status.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4 text-md-end">
+
+                <a asp-controller="Booking"
+                   asp-action="MyBookings"
+                   class="btn-bookings">
+                    View My Bookings →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
