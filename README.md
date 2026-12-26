@@ -92,3 +92,32 @@ TricityCab is a full-stack cab booking web application built using ASP.NET Core 
 B.E. Computer Science and Engineering
 
 GitHub: https://github.com/namansharma272005-ctrl
+
+## Screenshots
+
+### Home Page
+![TricityCab Home Page](screenshots/home.png)
+
+### Authentication
+![Login Page](screenshots/login.png)
+
+![Registration Page](screenshots/register.png)
+
+### Customer Dashboard
+![Customer Dashboard](screenshots/customer-dashboard.png)
+
+![Customer Dashboard Details](screenshots/customer-dashboard-details.png)
+
+![My Bookings](screenshots/my-bookings.png)
+
+### Owner Dashboard
+![Owner Home](screenshots/owner-home.png)
+
+![Owner Dashboard](screenshots/owner-dashboard.png)
+
+![Owner Dashboard Details](screenshots/owner-dashboard-details.png)
+
+### Route and Booking Management
+![Manage Routes](screenshots/manage-routes.png)
+
+![Owner Bookings](screenshots/owner-bookings.png)
